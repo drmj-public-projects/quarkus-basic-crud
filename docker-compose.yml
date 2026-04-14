@@ -1,0 +1,21 @@
+services:
+  mysql:
+    image: mysql:8.0.38-oracle
+    container_name: qbc_mysql_client
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASS}
+    ports:
+      - "${DB_PORT}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./db/migrations:/docker-entrypoint-initdb.d
+
+volumes:
+  mysql_data:
+
+networks:
+  crud-network:
